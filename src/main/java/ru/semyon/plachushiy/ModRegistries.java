@@ -6,6 +6,7 @@ public final class ModRegistries {
     public static void initialize() {
         ModEntityTypes.registerAttributes();
         HorrorEvents.register();
+        RescueSystem.register();
         PlachushiySemyon.LOGGER.info("Сущность Семёна и ритуал зарегистрированы.");
     }
 }

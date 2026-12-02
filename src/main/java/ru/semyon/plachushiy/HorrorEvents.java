@@ -43,6 +43,10 @@ public final class HorrorEvents {
                 Player nearest = world.getNearestPlayer(semen, 48.0D);
                 if (nearest instanceof ServerPlayer target) {
                     semen.setTarget(target);
+                    if (semen.distanceToSqr(target) <= 4.0D) {
+                        RescueSystem.down(world, target);
+                        semen.discard();
+                    }
                 }
             }
         }
