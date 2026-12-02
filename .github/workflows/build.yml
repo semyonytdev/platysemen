@@ -17,15 +17,22 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
-      - name: Set up Java 21
+      - name: Set up Java 25
         uses: actions/setup-java@v4
         with:
           distribution: temurin
-          java-version: "21"
+          java-version: "25"
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: "9.8.0"
+      - name: Download and convert Atlantis menu music
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg
+          mkdir -p src/main/resources/assets/plachushiy_semyon/sounds/music
+          curl --fail --location --retry 3 https://audionautix.com/Music/Atlantis.mp3 -o /tmp/atlantis.mp3
+          ffmpeg -y -i /tmp/atlantis.mp3 -vn -c:a libvorbis -q:a 5 src/main/resources/assets/plachushiy_semyon/sounds/music/atlantis.ogg
       - name: Build mod JAR
         run: gradle --no-daemon clean build
       - name: Upload JAR
