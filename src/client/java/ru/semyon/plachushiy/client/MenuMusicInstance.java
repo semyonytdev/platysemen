@@ -4,11 +4,11 @@ import net.minecraft.client.resources.sounds.AbstractTickableSoundInstance;
 import net.minecraft.client.resources.sounds.SoundInstance;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.RandomSource;
-import net.minecraft.resources.Identifier;
+import ru.semyon.plachushiy.PlachushiySemyon;
 
 public final class MenuMusicInstance extends AbstractTickableSoundInstance {
     public MenuMusicInstance() {
-        super(Identifier.fromNamespaceAndPath("plachushiy_semyon", "menu_atlantis"), SoundSource.MUSIC, RandomSource.create());
+        super(PlachushiySemyon.ATLANTIS_MUSIC, SoundSource.MUSIC, RandomSource.create());
         this.looping = true;
         this.relative = true;
         this.volume = MusicPlayer.getVolume();
