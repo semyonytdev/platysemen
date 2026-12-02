@@ -7,23 +7,20 @@ import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.ai.goal.FloatGoal;
 import net.minecraft.world.entity.ai.goal.MeleeAttackGoal;
-import net.minecraft.world.entity.ai.goal.NearestAttackableTargetGoal;
 import net.minecraft.world.entity.ai.goal.WaterAvoidingRandomStrollGoal;
-import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.ServerLevelAccessor;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
 
-/** The actual custom creature used by the summoning ritual. */
+/** The custom creature used by the summoning ritual. */
 public final class SemenEntity extends PathfinderMob {
     private BlockPos ritualCenter = BlockPos.ZERO;
 
     public SemenEntity(EntityType<? extends SemenEntity> type, Level level) {
         super(type, level);
-        this.setPersistenceRequired();
-        this.setCanPickUpLoot(false);
+        setPersistenceRequired();
+        setCanPickUpLoot(false);
     }
 
     public static AttributeSupplier.Builder createAttributes() {
@@ -37,14 +34,13 @@ public final class SemenEntity extends PathfinderMob {
 
     @Override
     protected void registerGoals() {
-        this.goalSelector.addGoal(0, new FloatGoal(this));
-        this.goalSelector.addGoal(1, new MeleeAttackGoal(this, 1.25D, true));
-        this.goalSelector.addGoal(2, new WaterAvoidingRandomStrollGoal(this, 0.8D));
-        this.targetSelector.addGoal(1, new NearestAttackableTargetGoal<>(this, Player.class, true));
+        goalSelector.addGoal(0, new FloatGoal(this));
+        goalSelector.addGoal(1, new MeleeAttackGoal(this, 1.25D, true));
+        goalSelector.addGoal(2, new WaterAvoidingRandomStrollGoal(this, 0.8D));
     }
 
     public void setRitualCenter(BlockPos center) {
-        this.ritualCenter = center.immutable();
+        ritualCenter = center.immutable();
     }
 
     public BlockPos getRitualCenter() {
