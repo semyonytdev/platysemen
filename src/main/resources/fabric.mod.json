@@ -8,11 +8,11 @@
   "license": "MIT",
   "environment": "*",
   "entrypoints": {
-    "main": ["ru.semyon.plachushiy.PlachushiySemyon"],
+    "main": ["ru.semyon.plachiy.PlachushiySemyon"],
     "client": ["ru.semyon.plachushiy.client.PlachushiySemyonClient"]
   },
   "depends": {
-    "fabricloader": ">=0.20.1",
+    "fabricloader": ">=0.19.2",
     "minecraft": "~1.21.11",
     "java": ">=21",
     "fabric-api": "*"
