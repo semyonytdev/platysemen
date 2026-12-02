@@ -1,13 +1,11 @@
 package ru.semyon.plachushiy;
 
-/**
- * Central registration entrypoint for gameplay systems.
- */
 public final class ModRegistries {
     private ModRegistries() {}
 
     public static void initialize() {
+        ModEntityTypes.registerAttributes();
         HorrorEvents.register();
-        PlachushiySemyon.LOGGER.info("Игровые системы Плачущего Семёна зарегистрированы.");
+        PlachushiySemyon.LOGGER.info("Сущность Семёна и ритуал зарегистрированы.");
     }
 }
