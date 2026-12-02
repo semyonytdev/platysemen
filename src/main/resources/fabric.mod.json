@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "id": "plachushiy_semyon",
+  "version": "${version}",
+  "name": "Плачущий Семён",
+  "description": "Хоррор-мод о загадочной яме, вирусе и Плачущем Семёне.",
+  "authors": ["semyonytdev"],
+  "license": "MIT",
+  "environment": "*",
+  "entrypoints": {
+    "main": ["ru.semyon.plachushiy.PlachushiySemyon"],
+    "client": ["ru.semyon.plachushiy.client.PlachushiySemyonClient"]
+  },
+  "depends": {
+    "fabricloader": ">=0.20.1",
+    "minecraft": "~1.21.11",
+    "java": ">=21",
+    "fabric-api": "*"
+  }
+}
