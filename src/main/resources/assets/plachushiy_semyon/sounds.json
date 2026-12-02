@@ -1,0 +1,10 @@
+{
+  "menu_atlantis": {
+    "sounds": [
+      {
+        "name": "plachushiy_semyon:music/atlantis",
+        "stream": true
+      }
+    ]
+  }
+}
