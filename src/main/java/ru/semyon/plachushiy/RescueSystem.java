@@ -90,10 +90,13 @@ public final class RescueSystem {
 
             if (state.phase == Phase.RESCUE) {
                 // Instant Health from splash potions raises health briefly; count each distinct hit.
-                if (victim.getHealth() > 1.01F) {
+                if (victim.getHealth() >= 8.0F) {
                     state.healingPotions = Math.min(3, state.healingPotions + 1);
                     victim.setHealth(1.0F);
-                    victim.displayClientMessage(Component.literal("§bЛечение: " + progress(state.healingPotions) + " " + state.healingPotions + "/3"), true);
+                    victim.displayClientMessage(Component.literal("§bЛечение II: " + progress(state.healingPotions) + " " + state.healingPotions + "/3"), true);
+                } else if (victim.getHealth() > 1.01F) {
+                    victim.setHealth(1.0F);
+                    victim.displayClientMessage(Component.literal("§cНужно именно взрывное зелье лечения II!"), true);
                 }
 
                 if (state.ticks % 20 == 0) {
@@ -118,6 +121,15 @@ public final class RescueSystem {
                 }
             } else {
                 state.crawlTicks++;
+                if (state.crawlTicks % 10 == 0) {
+                    double angle = state.crawlTicks * 0.12D;
+                    double radius = 0.65D;
+                    world.sendParticles(net.minecraft.core.particles.ParticleTypes.WHITE_ASH,
+                            victim.getX() + Math.cos(angle) * radius, victim.getY() + 0.8D,
+                            victim.getZ() + Math.sin(angle) * radius, 1, 0, 0, 0, 0);
+                    world.sendParticles(net.minecraft.core.particles.ParticleTypes.DAMAGE_INDICATOR,
+                            victim.getX(), victim.getY() + 0.25D, victim.getZ(), 1, 0.25, 0.05, 0.25, 0.02);
+                }
                 if (state.crawlTicks % CRAWL_DAMAGE_INTERVAL == 0) {
                     victim.hurtServer(world, world.damageSources().generic(), 1.0F);
                 }

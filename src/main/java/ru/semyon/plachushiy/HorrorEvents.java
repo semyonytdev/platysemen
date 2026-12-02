@@ -3,6 +3,8 @@ package ru.semyon.plachushiy;
 import java.util.HashMap;
 import java.util.Iterator;
 import java.util.Map;
+import java.util.HashSet;
+import java.util.Set;
 import java.util.UUID;
 
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
@@ -23,6 +25,7 @@ import net.minecraft.world.level.block.Blocks;
 public final class HorrorEvents {
     private static final int SECRET_ANGEL_SPEED_TICKS = 20 * 60 * 10;
     private static final Map<UUID, ActiveRitual> ACTIVE_RITUALS = new HashMap<>();
+    private static final Set<RitualKey> DEFEATED_RITUALS = new HashSet<>();
 
     private HorrorEvents() {}
 
@@ -65,6 +68,10 @@ public final class HorrorEvents {
 
             Entity entity = world.getEntity(entry.getKey());
             if (!isNight(world) || entity == null || !entity.isAlive()) {
+                if (isNight(world) && (entity == null || !entity.isAlive())) {
+                    // A defeated Semen permanently consumes this altar for the current world session.
+                    DEFEATED_RITUALS.add(new RitualKey(world.dimension(), ritual.center()));
+                }
                 if (entity instanceof SemenEntity semen && !isNight(world)) {
                     semen.discard();
                 }
@@ -91,7 +98,8 @@ public final class HorrorEvents {
     }
 
     private static boolean isAlreadyActive(ServerLevel world, BlockPos center) {
-        return ACTIVE_RITUALS.values().stream().anyMatch(r ->
+        RitualKey key = new RitualKey(world.dimension(), center);
+        return DEFEATED_RITUALS.contains(key) || ACTIVE_RITUALS.values().stream().anyMatch(r ->
                 r.dimension().equals(world.dimension()) && r.center().equals(center));
     }
 
@@ -162,4 +170,5 @@ public final class HorrorEvents {
     }
 
     private record ActiveRitual(ResourceKey<Level> dimension, BlockPos center) {}
+    private record RitualKey(ResourceKey<Level> dimension, BlockPos center) {}
 }
