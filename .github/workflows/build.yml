@@ -1,4 +1,5 @@
 name: Build JAR
+# Rebuild after Atlantis player compile fixes
 
 on:
   push:
