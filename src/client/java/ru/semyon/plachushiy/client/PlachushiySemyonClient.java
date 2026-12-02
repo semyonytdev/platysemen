@@ -13,6 +13,15 @@ public final class PlachushiySemyonClient implements ClientModInitializer {
     public void onInitializeClient() {
         EntityModelLayerRegistry.registerModelLayer(SemenModel.LAYER_LOCATION, SemenModel::createBodyLayer);
         EntityRendererRegistry.register(ModEntityTypes.SEMEN, SemenRenderer::new);
+        MusicPlayer.initialize();
+        net.fabricmc.fabric.api.client.screen.v1.ScreenEvents.AFTER_INIT.register((minecraft, screen, scaledWidth, scaledHeight) -> {
+            if (screen instanceof net.minecraft.client.gui.screens.TitleScreen) {
+                screen.addRenderableWidget(net.minecraft.client.gui.components.Button.builder(
+                        net.minecraft.network.chat.Component.literal("Плеер Atlantis"),
+                        button -> minecraft.setScreen(new MusicSettingsScreen(screen)))
+                    .bounds(scaledWidth / 2 - 100, scaledHeight - 52, 200, 20).build());
+            }
+        });
         PlachushiySemyon.LOGGER.info("Модель и рендерер Плачущего Семёна зарегистрированы.");
     }
 }
